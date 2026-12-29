@@ -5,32 +5,25 @@
 #         self.next = next
 class Solution:
     def rotateRight(self, head: Optional[ListNode], k: int) -> Optional[ListNode]:
-        if head is None:
-            return None
-        
+        list_len = 0
         curr = head
-        list_length = 0
-        while curr is not None:
+        while curr:
+            list_len += 1
             curr = curr.next
-            list_length += 1
-        
-        k = k % list_length
-        if k == 0 or list_length <= 1:
+        if list_len == 0 or list_len == 1:
             return head
+        k %= list_len
+        if k == 0:
+            return head
+        k = list_len - k
+        first_answer = head
+        for i in range(k):
+            prev = first_answer
+            first_answer = first_answer.next
 
-        
-        # Want to keep track of old head
-        old_head = head
-        curr = head
-        nodes_encountered = 1
-        while nodes_encountered < list_length - k:
-            curr = curr.next
-            nodes_encountered += 1
-        # When loop ends, curr will be the end of the list
-        new_head = curr.next
-        curr.next = None
-        new_curr = new_head
-        while new_curr.next is not None:
-            new_curr = new_curr.next
-        new_curr.next = old_head
-        return new_head
+        prev.next = None
+        second_answer = first_answer
+        while second_answer.next != None:
+            second_answer = second_answer.next
+        second_answer.next = head
+        return first_answer
